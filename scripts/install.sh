@@ -2,9 +2,9 @@
 # Download, checksum and install the pinned gh-actions-lock extension.
 set -euo pipefail
 
-VERSION=v0.4.1
+VERSION=v0.5.1
 ASSET=linux-amd64
-SHA256=39deb2fe714dbf74b073d8245fc7f3d50cd0eee18d5c0900e9e849ae933ae17e
+SHA256=94009f287cfcc046ff371824824c203a8a44c981ca2dac344052744897c29c3a
 
 if [[ -n "${RUNNER_OS:-}" && "$RUNNER_OS" != "Linux" ]]; then
   echo "::error::verify-actions-lock supports Linux runners only (RUNNER_OS=$RUNNER_OS)."

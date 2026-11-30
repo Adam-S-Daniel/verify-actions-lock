@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.3.0 - 2026-11-30
+
+- gh-actions-lock v0.5.1 (linux-amd64, SHA-256
+  `94009f287cfcc046ff371824824c203a8a44c981ca2dac344052744897c29c3a`; the same
+  digest upstream publishes for v0.5.1 in `verify/checksums.json` at its
+  `verify/v0.5.1` tag). Over v0.4.1 it brings:
+  - v0.5.0: `--verify` requires a full-SHA `uses:` to be locked under its own
+    SHA key, matching what the runner looks up; action files are refused as
+    workflow path arguments; fix runs never write action files; new
+    `--fail-on-warning` (not used here: warnings still do not fail).
+  - v0.5.1: runs from `.github` or `.github/workflows` by moving to the repo
+    root, and a fix run rewrites a full-SHA use a composite also declares.
+
+  The JSON output and the lockfile format are unchanged.
+
 ## v1.2.0 - 2026-11-13
 
 - gh-actions-lock v0.4.1 (linux-amd64, SHA-256
