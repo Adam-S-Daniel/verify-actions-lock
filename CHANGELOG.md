@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.3.0 - 2026-11-30
 
 - gh-actions-lock v0.5.1 (linux-amd64, SHA-256
   `94009f287cfcc046ff371824824c203a8a44c981ca2dac344052744897c29c3a`; the same
