@@ -80,9 +80,9 @@ jobs:
 
 ## The pinned extension
 
-`scripts/install.sh` downloads gh-actions-lock `v0.4.1`, asset `linux-amd64`,
+`scripts/install.sh` downloads gh-actions-lock `v0.5.1`, asset `linux-amd64`,
 and refuses it unless its SHA-256 is
-`39deb2fe714dbf74b073d8245fc7f3d50cd0eee18d5c0900e9e849ae933ae17e`. Any
+`94009f287cfcc046ff371824824c203a8a44c981ca2dac344052744897c29c3a`. Any
 previously installed `actions-lock` extension is removed first, so a stale one
 is never used. To bump it, change `VERSION` and `SHA256` together in
 `scripts/install.sh` (take the digest from the release asset you have
