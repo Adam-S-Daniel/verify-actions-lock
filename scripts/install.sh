@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
 # Download, checksum and install the pinned gh-actions-lock extension.
+#
+# The extension is installed from, and keeps pointing into,
+# ${RUNNER_TEMP:-/tmp}/verify-actions-lock/gh-actions-lock. For a local install
+# that must last, set RUNNER_TEMP to a directory that is not temporary;
+# otherwise `gh actions-lock` fails with "no such file or directory" once that
+# directory is cleaned up.
 set -euo pipefail
 
 VERSION=v0.5.1
