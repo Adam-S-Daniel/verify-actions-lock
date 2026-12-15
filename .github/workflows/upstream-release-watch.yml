@@ -6,8 +6,6 @@ name: upstream-release-watch
 # script logs tags and issue numbers only.
 
 on:
-  schedule:
-    - cron: '47 10 * * 1' # Mondays, off-peak minute
   workflow_dispatch:
 
 permissions: {}

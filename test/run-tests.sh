@@ -356,6 +356,7 @@ else fail "watch: install.sh's VERSION is in the shape the watch reads"; fi
 
 # ---------------------------------------------------------------------------
 # Scheduled workflows: least privilege, no expressions in run:, a Monday cron
+# in .github/scheduler.yml
 # ---------------------------------------------------------------------------
 
 wf_rc=0
@@ -375,7 +376,13 @@ def load(path):
     doc["on"] = doc.pop(True, doc.get("on"))
     return doc
 watch = load(sys.argv[1])
-crons = [s["cron"] for s in watch["on"].get("schedule", [])]
+# The cron lives in .github/scheduler.yml, which the fleet workflow scheduler
+# dispatches from; a cron left in the workflow would run each slot twice.
+if "schedule" in watch["on"]:
+    problems.append("watch: on.schedule is set; the cron belongs in .github/scheduler.yml")
+with open(sys.argv[3]) as f:
+    sched = yaml.safe_load(f) or {}
+crons = [s["cron"] for s in (sched.get("upstream-release-watch.yml") or {}).get("schedules", [])]
 if len(crons) != 1 or crons[0].split()[4] != "1" or crons[0].split()[0] in ("0", "30"):
     problems.append("watch: want one Monday cron on a jittered minute, got %r" % crons)
 if "workflow_dispatch" not in watch["on"]:
@@ -397,7 +404,7 @@ if health.get("permissions") != {"contents": "read", "actions": "read", "issues"
     problems.append("health: permissions %r" % health.get("permissions"))
 print("; ".join(problems))
 sys.exit(1 if problems else 0)
-' "$ROOT/.github/workflows/upstream-release-watch.yml" "$ROOT/.github/workflows/scheduled-run-health.yml" 2>&1) || wf_rc=$?
+' "$ROOT/.github/workflows/upstream-release-watch.yml" "$ROOT/.github/workflows/scheduled-run-health.yml" "$ROOT/.github/scheduler.yml" 2>&1) || wf_rc=$?
 if [[ "$wf_rc" -eq 0 ]]; then
   pass "scheduled workflows shape"
 else
