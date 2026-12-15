@@ -14,11 +14,6 @@ run-name: >-
      || format('manual — @{0}', github.actor) }}
 
 on:
-  schedule:
-    # Off-peak offset minute, after upstream-release-watch.yml's Monday 10:47
-    # UTC slot. GitHub cron lag (measured 4-5h on daily crons) is absorbed by
-    # the reusable's 48h scan window.
-    - cron: '41 11 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
