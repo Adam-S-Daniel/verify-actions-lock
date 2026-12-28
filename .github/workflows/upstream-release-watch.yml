@@ -13,6 +13,9 @@ permissions: {}
 jobs:
   watch:
     runs-on: ubuntu-latest
+    # Runs take under half a minute. A hung one would hold the runner for GitHub's
+    # 6-hour default. Not a required check.
+    timeout-minutes: 5
     permissions:
       contents: read
       issues: write
